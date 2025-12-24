@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Literally Just Decants | Premium Fragrance Decants</title>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root {
+      --cream: #fdf9f5;
+      --off-white: #fefcfb;
+      --text: #1a1a1a;
+      --gold: #d4af37;
+      --gold-light: #e6c97f;
+      --border: #f1ece7;
+      --shadow: rgba(0,0,0,0.04);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      padding: 1.25rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      padding: 0.4rem 0.8rem;
+      background: var(--gold);
+      color: var(--text);
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      background: var(--text);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .promo-banner {
+      background: var(--gold-light);
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin: 1rem auto 2rem;
+      max-width: 600px;
+      text-align: center;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      background: white;
+      padding: 1rem;
+    }
+
+    .product-info {
+      padding: 1rem;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--text);
+      padding: 0.25rem 0.75rem;
+      border-radius: 15px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .size-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .size-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.75rem;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .size-btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .size-btn.active {
+      background: var(--gold);
+      color: var(--text);
+      border-color: var(--gold);
+    }
+
+    .price-display {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 0.65rem;
+      margin-top: 0.5rem;
+      background: var(--text);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--gold);
+      color: var(--text);
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cart-items {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-total {
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: right;
+      margin-top: 1rem;
+      color: var(--gold);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--text);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--text);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--off-white);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 1rem;
+      background: white;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .alert-success {
+      background: #e6f7ee;
+      color: #1d7a46;
+      border: 1px solid #a8d8b9;
+    }
+
+    .alert-error {
+      background: #ffe6e6;
+      color: #c53030;
+      border: 1px solid #f5a6a6;
+    }
+
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.85);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .brand { font-size: 1.6rem; }
+      .nav-links { gap: 1rem; font-size: 0.9rem; }
+      .products { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+      .product-image { height: 220px; }
+      .size-btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+      .btn-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="brand">Literally Just Decants</h1>
+    <nav class="nav-links">
+      <a href="#" class="nav-link" data-page="home">Home</a>
+      <a href="#" class="nav-link" data-page="cart">Cart</a>
+    </nav>
+    <div class="cart-icon" id="cartIcon">
+      Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </header>
+
+  <section id="homePage" class="page active">
+    <div class="container">
+      <div class="promo-banner">
+        Every 1 in 5 orders get a 1ml sample for free, decided by a spinning wheel 🎡
+      </div>
+      <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <section id="cartPage" class="page">
+    <div class="container">
+      <h2 style="margin: 2rem 0 1.5rem; font-size: 1.8rem;">Your Cart</h2>
+      <div id="cartItemsContainer"></div>
+      <div class="btn-group">
+        <button class="btn btn-outline" id="backToShop">← Continue Shopping</button>
+        <button class="btn btn-primary" id="proceedToCheckout" disabled>Proceed to Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="checkoutPage" class="page">
+    <div class="container">
+      <h2 style="margin: 2rem 0 1rem; font-size: 1.8rem;">Secure Checkout</h2>
+      <div class="alert" style="background:#fdf9f5; border-left:4px solid var(--gold); padding:1rem; margin-bottom:1.5rem; font-size:0.95rem;">
+        <strong>📦 How to Order:</strong><br>
+        1. Fill in your details below<br>
+        2. Click <strong>Pay Now</strong> → go to PayPal<br>
+        3. Pay (no account needed)<br>
+        4. <strong>Screenshot your payment confirmation</strong><br>
+        5. DM it to: <a href="https://tiktok.com/@hassan_3472" target="_blank" style="color:var(--gold); font-weight:500;">@hassan_3472 on TikTok</a>
+      </div>
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" required>
+      </div>
+      <div class="form-group">
+        <label for="address">Delivery Address *</label>
+        <textarea id="address" rows="3" required></textarea>
+      </div>
+      <h3 style="margin: 1.25rem 0 0.75rem;">Order Summary</h3>
+      <div id="orderSummary" style="background:white; padding:1rem; border-radius:6px; border:1px solid var(--border); font-family:monospace; white-space:pre-wrap;"></div>
+      <div class="btn-group" style="margin-top:1.25rem;">
+        <button type="button" class="btn btn-outline" id="backToCart">← Back to Cart</button>
+        <button type="button" class="btn btn-primary" id="copyOrder">📋 Copy Details</button>
+        <button type="button" class="btn btn-primary" id="payNow" disabled>Pay Now (£0.00)</button>
+      </div>
+      <div id="checkoutAlert" style="margin-top:1rem;"></div>
+    </div>
+  </section>
+
+  <footer>
+    Literally Just Decants — premium scents made accessible.<br>
+    Hand‑filled • Small batches • Freshly prepared • Limited stock.
+  </footer>
+
+  <script>
+    // 🔑 EMAILJS CONFIG — ONLY CHANGE THIS LINE IF USING EMAILJS
+    const EMAILJS_USER_ID = 'user_YOUR_PUBLIC_KEY_HERE'; // ← REPLACE WITH YOUR ACTUAL PUBLIC KEY
+    const EMAILJS_SERVICE_ID = 'service_uvcjcbq';        // ✅ YOUR SERVICE ID
+    const EMAILJS_TEMPLATE_ID = 'template_decant_order'; // ✅ YOUR TEMPLATE ID
+
+    (function() {
+      emailjs.init(EMAILJS_USER_ID);
+    })();
+
+    const products = [
+      { id: 1, name: "Stronger With You Intensely", brand: "Giorgio Armani", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=Stronger+With+You+Intensely", sizes: [{label:"1ml",price:1.00},{label:"2ml",price:1.80},{label:"3ml",price:2.70},{label:"5ml",price:4.65},{label:"10ml",price:8.99},{label:"30ml",price:24.99}] },
+      { id: 2, name: "Le Male Elixir", brand: "Jean Paul Gaultier", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=Le+Male+Elixir", sizes: [{label:"1ml",price:1.00},{label:"2ml",price:1.75},{label:"3ml",price:2.80},{label:"5ml",price:4.65},{label:"10ml",price:8.65},{label:"30ml",price:24.99}] },
+      { id: 3, name: "Le Beau EDP", brand: "Jean Paul Gaultier", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=Le+Beau+EDP", sizes: [{label:"1ml",price:1.00},{label:"2ml",price:1.75},{label:"3ml",price:2.80},{label:"5ml",price:4.65},{label:"10ml",price:8.65},{label:"30ml",price:24.99}] },
+      { id: 4, name: "Club Black", brand: "Mercedes-Benz", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=Club+Black", sizes: [{label:"1ml",price:1.00},{label:"2ml",price:1.80},{label:"3ml",price:2.70},{label:"5ml",price:4.50},{label:"10ml",price:8.50},{label:"30ml",price:22.00}] },
+      { id: 5, name: "9PM Elixir", brand: "Afnan", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=9PM+Elixir", sizes: [{label:"1ml",price:1.00},{label:"2ml",price:1.00},{label:"3ml",price:1.75},{label:"5ml",price:4.50},{label:"10ml",price:8.50},{label:"30ml",price:18.50}] },
+      { id: 6, name: "JPG Sampler Set", brand: "Jean Paul Gaultier", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=JPG+Sampler", sizes: [{label:"Sampler Set",price:6.50}] },
+      { id: 7, name: "Born In Roma Intense", brand: "Valentino", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=Born+In+Roma", sizes: [{label:"1ml",price:1.80},{label:"30ml",price:27.50}] },
+      { id: 8, name: "Le Male Le Parfum", brand: "Jean Paul Gaultier", image: "https://via.placeholder.com/300x400/fdf9f5/1a1a1a?text=Le+Male+Le+Parfum", sizes: [{label:"1ml",price:1.00},{label:"2ml",price:1.75},{label:"3ml",price:2.80},{label:"5ml",price:4.65},{label:"10ml",price:8.65},{label:"30ml",price:24.99}] }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('ljDecantsCart')) || [];
+    const cartCountEl = document.getElementById('cartCount');
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.dataset.page === 'home' ? 'homePage' : 'cartPage');
+      });
+    });
+
+    document.getElementById('backToShop').addEventListener('click', () => showPage('homePage'));
+    document.getElementById('backToCart').addEventListener('click', () => { renderCart(); showPage('cartPage'); });
+
+    function renderProducts() {
+      const container = document.getElementById('products');
+      container.innerHTML = products.map(product => `
+        <div class="product-card">
+          <img src="${product.image}" alt="${product.name}" class="product-image" />
+          <div class="product-info">
+            <span class="brand-tag">${product.brand}</span>
+            <h3 class="product-title">${product.name}</h3>
+            <p class="product-desc">Hand-filled in leak-proof atomiser. Freshly prepared.</p>
+            <label style="display:block; margin-bottom:0.5rem; font-size:0.9rem; font-weight:500;">Select Size:</label>
+            <div class="size-selector" id="size-selector-${product.id}">
+              ${product.sizes.map((size, i) => 
+                `<button class="size-btn ${i === 0 ? 'active' : ''}" data-size="${size.label}" data-price="${size.price}">${size.label}</button>`
+              ).join('')}
+            </div>
+            <div class="price-display">£${product.sizes[0].price.toFixed(2)}</div>
+            <button class="btn-add" data-product-id="${product.id}">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const parent = this.closest('.product-info');
+          parent.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const price = parseFloat(this.dataset.price);
+          parent.querySelector('.price-display').textContent = `£${price.toFixed(2)}`;
+        });
+      });
+
+      document.querySelectorAll('.btn-add').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const productId = parseInt(this.dataset.productId);
+          const product = products.find(p => p.id === productId);
+          const activeBtn = this.closest('.product-info').querySelector('.size-btn.active');
+          if (!activeBtn) return;
+          cart.push({
+            id: Date.now() + Math.random(),
+            productId,
+            name: product.name,
+            size: activeBtn.dataset.size,
+            price: parseFloat(activeBtn.dataset.price),
+            brand: product.brand
+          });
+          localStorage.setItem('ljDecantsCart', JSON.stringify(cart));
+          updateCartUI();
+          this.textContent = '✓ Added!';
+          setTimeout(() => this.textContent = 'Add to Cart', 1200);
+        });
+      });
+    }
+
+    function updateCartUI() {
+      const count = cart.length;
+      cartCountEl.textContent = count > 0 ? count : '';
+      cartCountEl.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const proceedBtn = document.getElementById('proceedToCheckout');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="alert alert-error">Your cart is empty.<br><button class="btn btn-primary" style="margin-top:1rem;" onclick="showPage('homePage')">Continue Shopping</button></div>`;
+        proceedBtn.disabled = true;
+        return;
+      }
+      const itemsHTML = cart.map(item => `
+        <div class="cart-item">
+          <div><strong>${item.name}</strong><br><small>${item.size} • ${item.brand}</small></div>
+          <div>£${item.price.toFixed(2)}</div>
+        </div>
+      `).join('');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      container.innerHTML = `<div class="cart-items">${itemsHTML}<div class="cart-total">Total: £${total.toFixed(2)}</div></div>`;
+      proceedBtn.disabled = false;
+      document.getElementById('proceedToCheckout').onclick = () => { renderCheckout(); showPage('checkoutPage'); };
+    }
+
+    function renderCheckout() {
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const summary = cart.map(item => `• ${item.name} (${item.size}) — £${item.price.toFixed(2)}`).join('\n');
+      const fullSummary = `ORDER\n${summary}\n\nTOTAL: £${total.toFixed(2)}`;
+      document.getElementById('orderSummary').textContent = fullSummary;
+      document.getElementById('payNow').textContent = `Pay Now (£${total.toFixed(2)})`;
+      document.getElementById('payNow').disabled = total <= 0;
+      document.getElementById('payNow').onclick = () => {
+        if (EMAILJS_USER_ID !== 'user_YOUR_PUBLIC_KEY_HERE') {
+          const emailData = {
+            from_name: document.getElementById('name').value || '—',
+            from_email: document.getElementById('email').value || '—',
+            phone: document.getElementById('phone').value || '—',
+            address: document.getElementById('address').value || '—',
+            order: fullSummary,
+            total: '£' + total.toFixed(2)
+          };
+          emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, emailData).catch(e => console.warn('Email failed:', e));
+        }
+        window.open(`https://paypal.me/hassan3479/${total.toFixed(2)}`, '_blank');
+        document.getElementById('checkoutAlert').innerHTML = `<div class="alert alert-success">✅ Opening PayPal…<br><strong>After payment:</strong> DM screenshot to <a href="https://tiktok.com/@hassan_3472" target="_blank">@hassan_3472 on TikTok</a></div>`;
+      };
+      document.getElementById('copyOrder').onclick = () => {
+        navigator.clipboard.writeText(fullSummary).then(() => {
+          const btn = document.getElementById('copyOrder');
+          const orig = btn.innerHTML;
+          btn.innerHTML = '✓ Copied!';
+          setTimeout(() => btn.innerHTML = orig, 1500);
+        });
+      };
+    }
+
+    renderProducts();
+    updateCartUI();
+    const url = new URL(window.location);
+    if (url.searchParams.get('cart') === '1') { renderCart(); showPage('cartPage'); }
+  </script>
+</body>
+</html>
